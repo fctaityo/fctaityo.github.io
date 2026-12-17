@@ -1,0 +1,1 @@
+Temporary trigger for importing the five original public NOTE cover images into this reference folder. This file will be removed after the import workflow completes.
