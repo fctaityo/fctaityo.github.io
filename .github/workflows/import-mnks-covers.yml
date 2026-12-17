@@ -1,0 +1,59 @@
+name: Import Mankasu public cover references
+on:
+  push:
+    branches: [main]
+    paths:
+      - "notes/articles/mnks/references/covers/IMPORT_NOW.md"
+permissions:
+  contents: write
+jobs:
+  import-covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download original public article cover images
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const articles = [
+            ['01', 'https://note.com/taityo_fc/n/n04e5287d00ff'],
+            ['02', 'https://note.com/taityo_fc/n/n625c56db3c52'],
+            ['03', 'https://note.com/taityo_fc/n/n760c35f8a819'],
+            ['04', 'https://note.com/taityo_fc/n/n3c14de7b6bca'],
+            ['05', 'https://note.com/taityo_fc/n/nce3952d4cd7b'],
+          ];
+          const out = 'notes/articles/mnks/references/covers';
+          fs.mkdirSync(out, { recursive: true });
+          (async () => {
+            for (const [number, page] of articles) {
+              const response = await fetch(page, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; FCWReferenceArchive/1.0)' } });
+              if (!response.ok) throw new Error('Article fetch failed ' + page + ': ' + response.status);
+              const html = await response.text();
+              const tags = [...html.matchAll(/<meta[^>]+(?:property|name)=["']og:image["'][^>]+content=["']([^"']+)["'][^>]*>/gi)];
+              const reverseTags = [...html.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']og:image["'][^>]*>/gi)];
+              const imageUrl = (tags[0]?.[1] || reverseTags[0]?.[1] || '').replace(/&amp;/g, '&');
+              if (!imageUrl) throw new Error('og:image not found for ' + page);
+              const image = await fetch(imageUrl, { headers: { 'user-agent': 'Mozilla/5.0' } });
+              if (!image.ok) throw new Error('Image fetch failed ' + imageUrl + ': ' + image.status);
+              const type = (image.headers.get('content-type') || '').toLowerCase();
+              const ext = type.includes('webp') ? 'webp' : type.includes('jpeg') ? 'jpg' : type.includes('png') ? 'png' : '';
+              if (!ext) throw new Error('Unexpected image content-type for episode ' + number + ': ' + type);
+              const bytes = Buffer.from(await image.arrayBuffer());
+              if (bytes.length < 10000) throw new Error('Image unexpectedly small for episode ' + number);
+              const file = path.join(out, number + '.' + ext);
+              fs.writeFileSync(file, bytes);
+              console.log(number, imageUrl, type, bytes.length, file);
+            }
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+      - name: Commit downloaded images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notes/articles/mnks/references/covers
+          git commit -m "Add original Mankasu episode cover references"
+          git push
