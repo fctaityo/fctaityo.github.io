@@ -23,7 +23,8 @@
 各AIの報告原文・受領順・検証ログを別管理する。原文は改変せず、訂正はレビュー側へ分離する。
 - Gemini：第1報（2026-12-28）。Library記録あり。Gitへの原文完全格納状況は未確認。
 - Claude：公式チート期間の最適攻略・再調査（2026-12-28、対象：第五章前編DAY7から）。[原文](reports/2026-12-28_claude_original.md)と[受領・一次レビュー](research/2026-12-28_claude_intake-review.md)をGit格納済み。
-- DeepSeek：期間限定最大活用戦略（2026-12-28）。[原文](reports/2026-12-28_deepseek_original.md)をGit格納済み。[受領・一次レビュー](research/2026-12-28_deepseek_intake-review.md)も格納済み。
+- DeepSeek：第1報「期間限定最大活用戦略」（2026-12-28）。[原文](reports/2026-12-28_deepseek_original.md)と[受領・一次レビュー](research/2026-12-28_deepseek_intake-review.md)をGit格納済み。
+- DeepSeek：第2報「公式チート期間の最大活用・再調査」（2026-12-28）。[原文](reports/2026-12-28_deepseek_reinvestigation_original.md)と[受領・一次レビュー](research/2026-12-28_deepseek_reinvestigation_intake-review.md)をGit格納済み。第1報とは別記録として保持。
 
 ## 記録上の注意
 - AIの主張・推測・未確認を確定事実に昇格させない。
