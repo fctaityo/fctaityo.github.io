@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ヘブバン公式チート｜復帰経験者・新規アカウント実測と下馬評 v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --panel:#ffffff; --panel2:#e3ebf5; --ink:#101c2c; --sub:#4a5d74;
+  --line:#c3d2e2; --accent:#0067b8; --accent-ink:#ffffff; --red:#c0272d; --amber:#9a6200;
+  --good:#0b7a55; --chip:#dce8f4; --bar:#2b83c6; --bar2:#8fb8d8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#081120; --panel:#0e1c30; --panel2:#13263f; --ink:#e8f1fa; --sub:#a7bcd2;
+    --line:#27425f; --accent:#4db2ff; --accent-ink:#04121f; --red:#ff7a72; --amber:#ffc46b;
+    --good:#4fd6a5; --chip:#173350; --bar:#4db2ff; --bar2:#2c5a82;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+
+/* hero */
+.hero{padding:34px 0 8px}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+h1{font-size:clamp(1.7rem,5.2vw,2.9rem);line-height:1.3;margin:.35em 0 .4em;font-weight:900}
+h1 .hl{color:var(--red)}
+.lede{font-size:1.05rem;color:var(--sub);max-width:46em;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{background:var(--chip);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:700}
+.meta span.warn{background:transparent;border:1.5px solid var(--amber);color:var(--amber)}
+
+/* verdict strip */
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 6px}
+.vcard{border-radius:16px;padding:18px 20px;background:var(--panel);border:1px solid var(--line)}
+.vcard h2{margin:0 0 6px;font-size:1rem}
+.vcard p{margin:0;font-size:.95rem;color:var(--sub)}
+.vcard .big{font-size:1.35rem;font-weight:900;line-height:1.45;color:var(--ink)}
+.vcard.good{border-top:6px solid var(--good)}
+.vcard.bad{border-top:6px solid var(--red)}
+@media(max-width:640px){.verdict{grid-template-columns:1fr}}
+
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:18px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--accent);font-size:1rem}
+.sec-head h2{margin:0;font-size:1.45rem;font-weight:900}
+.sec-note{color:var(--sub);font-size:.92rem;margin:-6px 0 16px}
+
+/* top findings */
+.findings{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.findings li{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--panel);
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.findings .rank{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1.1;text-align:center}
+.findings h3{margin:0 0 4px;font-size:1.05rem}
+.findings p{margin:0;color:var(--sub);font-size:.95rem}
+.src{font-size:.8rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border:1.5px solid var(--line);
+  border-radius:999px;padding:1px 9px;color:var(--sub);vertical-align:2px;margin-left:6px}
+.tag.live{border-color:var(--good);color:var(--good)}
+.tag.pre{border-color:var(--amber);color:var(--amber)}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{min-height:40px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:999px;padding:7px 18px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* voices */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.voices{grid-template-columns:1fr}}
+.voice{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.voice.hide{display:none}
+.voice h3{margin:0 0 6px;font-size:1rem}
+.voice p{margin:0 0 8px;color:var(--sub);font-size:.95rem}
+.voice .who{font-size:.85rem;font-weight:700}
+.voice.pos{border-left:6px solid var(--good)}
+.voice.neg{border-left:6px solid var(--red)}
+.quote{font-size:1.02rem;font-weight:700;color:var(--ink)}
+
+/* chart */
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.chart h3{margin:0 0 4px;font-size:1.05rem}
+.chart .cap{color:var(--sub);font-size:.9rem;margin:0 0 16px}
+.barrow{display:grid;grid-template-columns:170px 1fr 92px;gap:12px;align-items:center;margin:12px 0}
+.barrow .lab{font-size:.9rem;font-weight:700;line-height:1.45}
+.barrow .lab small{display:block;color:var(--sub);font-weight:500}
+.track{background:var(--panel2);border-radius:8px;height:26px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:8px}
+.fill.alt{background:var(--bar2)}
+.barrow .val{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.95rem;text-align:right}
+@media(max-width:640px){
+  .barrow{grid-template-columns:1fr 84px}
+  .barrow .lab{grid-column:1/-1}
+}
+
+/* table -> stacked cards on phone */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;font-size:.93rem;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);font-size:.85rem}
+tr:last-child td{border-bottom:none}
+td .mono{font-weight:700}
+@media(max-width:720px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:4px 14px}
+  td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;color:var(--sub);letter-spacing:.08em}
+}
+
+/* callout */
+.callout{border-radius:16px;padding:18px 20px;background:var(--panel2);border:1px solid var(--line)}
+.callout h3{margin:0 0 6px}
+.callout p{margin:0 0 8px;color:var(--sub);font-size:.96rem}
+.callout p:last-child{margin-bottom:0}
+.callout strong{color:var(--ink)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:16px 0}
+.vs .side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.vs .side h4{margin:0 0 4px;font-size:.95rem}
+.vs .side p{margin:0;font-size:.92rem;color:var(--sub)}
+.vs .mid{align-self:center;font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--red);font-size:1.1rem}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{text-align:center}}
+
+/* pitfalls */
+.pitfalls{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pitfalls li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 52px;position:relative;font-size:.96rem}
+.pitfalls li::before{content:"!";position:absolute;left:16px;top:13px;width:24px;height:24px;border-radius:50%;
+  background:var(--red);color:#fff;font-weight:900;text-align:center;line-height:24px;font-size:.9rem}
+.pitfalls b{display:block}
+.pitfalls span{color:var(--sub)}
+
+/* captain */
+.captain{background:var(--ink);color:var(--bg);border-radius:20px;padding:24px}
+.captain h3{margin:0 0 8px;font-size:1.25rem}
+.captain p{margin:0 0 10px;opacity:.88;font-size:.97rem}
+.captain p:last-child{margin-bottom:0}
+.captain .keep{font-size:1.15rem;font-weight:900;opacity:1}
+.captain a{color:inherit}
+
+/* unknown */
+.unknown{columns:2;column-gap:28px;margin:0;padding-left:1.2em;color:var(--sub);font-size:.95rem}
+.unknown li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:640px){.unknown{columns:1}}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:pointer;font-size:1.02rem}
+details h4{margin:16px 0 6px;font-size:.92rem;color:var(--sub)}
+details ul{margin:0 0 14px;padding-left:1.1em;font-size:.88rem;word-break:break-all}
+details li{margin-bottom:5px}
+footer{margin-top:44px;color:var(--sub);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+@media(max-width:760px){.status{grid-template-columns:1fr 1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat .k{font-size:.8rem;font-weight:700;color:var(--sub);letter-spacing:.06em}
+.stat .v{font-size:1.35rem;font-weight:900;line-height:1.35}
+.stat .d{font-size:.88rem;color:var(--sub)}
+.fixlist{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:16px;padding:16px 20px;margin:0 0 16px}
+.fixlist h3{margin:0 0 8px;font-size:1rem}
+.fixlist ol{margin:0;padding-left:1.3em;color:var(--sub);font-size:.94rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">ヘブンバーンズレッド ／ メインストーリー公式チートモード ／ 復帰経験者・新規アカウント実測と下馬評</div>
+  <h1>拾えた声は歓迎中心。ただし声量は小さい。壁は消えず、<span class="hl">第六章へ先送り</span>された。</h1>
+  <p class="lede">実測主体は復帰組・経験者（元課金、第四章後編で挫折）で、アカウントだけが完全新規・完全無課金である。完全初見の新規プレイヤーの実測とは分離して扱う。開始から4日時点の実測と下馬評をまとめた。迷宮移動とバトル詰まりを飛ばせる安堵、離脱者・新規への勧誘材料としての歓迎が一貫する一方、実機を触った配信者からは「探検スキップは全マップでワープではない」「チート頼りで第五章を抜けても第六章は育成ゼロでは勝てない」という2点が具体的に出てきた。反対の矛先はチート自体より、期間限定であること・第六章の壁・「終わり」の強調に向いている。一方で声の量自体は小さく、報道はプレスリリース転載が中心、復帰・新規の体験談は検索でほぼ拾えていない。「歓迎」は声を上げた層の中での話であり、母集団全体の評価ではない。</p>
+  <div class="meta">
+    <span>調査時点：2026年12月29日（開始4日後）</span>
+    <span>チート期間：12月25日11:00〜1月11日23:59</span>
+    <span class="warn">好評／不評の比率は定量化できる母集団が取れていない</span>
+    <span class="warn">Xはサインアウトで403、直接確認できず</span>
+    <span>手直し版 v3（12月29日）：主体表記の訂正・最新実測・初稿接続を追記</span>
+  </div>
+  <div class="verdict">
+    <div class="vcard good">
+      <h2>歓迎側の核</h2>
+      <p class="big">「今が始め得」。追いつき施策として機能している</p>
+      <p>開始前から「迷宮を歩くのは体験を損なう、ストーリーモードはもっと早く出すべきだった」という声があり、開始後は完全初見の新規配信・既プレイの完走配信が実際に始まっている。</p>
+    </div>
+    <div class="vcard bad">
+      <h2>懸念側の核</h2>
+      <p class="big">育成は1ミリも進まない。最終章で詰まる</p>
+      <p>配信者2名が独立に同じ警告を出した。「公式チートで第五章後編まで来ても、育成ゼロのまま第六章に入ると詰まる」「これ頼りで5章を突破できても6章は間違いなく勝てません」。</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="no">00</span><h2>実測主体と現在地</h2></div>
+  <div class="fixlist"><h3>v2からの主な手直し点</h3><ol>
+    <li>「新規プレイヤー向けガイド」という枠組みを撤回。実測主体は<strong>復帰経験者・新規アカウント</strong>であり、完全初見の実測と全編で分離した</li>
+    <li>アーティファクトチップ取り逃し検証日は初稿note本文が第四章後編Day3、Git索引がDay4と食い違う。v2のDay4断定を撤回し、要確認として明記した</li>
+    <li>アーティファクトチップとアーティファクト本体を分離。「マップ配置アイテム」の一括りをやめた</li>
+    <li>最新実測（第五章中編Day11、配布カレン編入、戦力9,901）と初稿noteとの接続を追記した</li>
+  </ol></div>
+  <div class="status">
+    <div class="stat"><div class="k">進行</div><div class="v">5章中編 Day11</div><div class="d">全飛ばし。開始4日目。5章前編終了済み</div></div>
+    <div class="stat"><div class="k">総合戦力</div><div class="v mono">9,901</div><div class="d">完全無課金。サポート全枠充足</div></div>
+    <div class="stat"><div class="k">配布SS</div><div class="v">朝倉可憐</div><div class="d">［Twinkle Eclosion］取得・編入済み。ニーナと入替。Lv19</div></div>
+    <div class="stat"><div class="k">育成状況</div><div class="v">アクセ Lv79</div><div class="d">もなにゃんLv77、他87〜89。アリーナ被ダメが課題</div></div>
+  </div>
+  <p class="sec-note">上記は経験者が全飛ばしで進めた到達速度であり、完全初見が会話を読みながら進める速度とは桁が違う。両者を同じ「新規の進行速度」として扱わないこと。</p>
+  <h3>初稿note（第1話）との接続</h3>
+  <p>初稿「<a href="https://note.com/taityo_fc/n/n2fb765276908">金も時間も注ぎ込んで挫折したヘブバン。公式チートで復帰したんだが、お前ら何でこんなに静かなの？</a>」（2026年12月27日公開）で掲げた研究対象6項目への現時点の進捗。</p>
+  <table>
+    <tr><th>研究対象</th><th>進捗</th></tr>
+    <tr><td>恒久装備の回収</td><td>アクセサリLv79。チップと本体は手動回収運用。炎撃のブレス+3を計2個取得（ルート上1個、リザルト1個）</td></tr>
+    <tr><td>経験値稼ぎ</td><td>ゴールドホッパー1人34,560 EXPを実機確認。周回可否・出現率・時給は未検証</td></tr>
+    <tr><td>GP稼ぎ</td><td>未検証。ライフ消費なし金策の成立は未確認</td></tr>
+    <tr><td>固定強敵の活用</td><td>未検証。再戦可否・周回効率は未確認</td></tr>
+    <tr><td>復帰勢向け育成情報</td><td>配布SSカレン編入、サポート全枠充足まで到達。差分の体系化は未了</td></tr>
+    <tr><td>完全無課金の戦力構築</td><td>総合戦力9,901。チート終了後も自力育成を続けられる部隊の完成は未了</td></tr>
+  </table>
+  <p>初稿の問い「何でこんなに静かなの？」への現時点の答えは、静かさは継続している、である。セルラン93位（12月26日）に入ったが同日に華村詩紀ピックアップガチャが開始しており切り分けられない。初稿の仮説（現役勢は興味なし／新規勢は比較対象なし／引退勢は情報を追っていない）は現時点で外れていない。</p>
+</section>
+
+
+<section>
+  <div class="sec-head"><span class="no">01</span><h2>4日経って新たに分かったこと</h2></div>
+  <ol class="findings">
+    <li>
+      <div class="rank">1</div>
+      <div>
+        <h3>バトル中超強化は「最低レア帯・装備ほぼ無し」で現行ラスボス1分台<span class="tag live">実機配信で確認</span></h3>
+        <p>楓ちゃんねる（12月28日）が全[A]スタイル（大島五十鈴／二以奈／三野里／四ツ葉／一千子／六宇亜）・装備ほぼ無し・戦力約<span class="mono">1.1万</span>（サムネイル表記）で討伐。仕様要約では攻撃1回ごとの最低ダメージ<span class="mono">999,999</span>、スキル使用回数が減らない、HP0ダメージでもHP1で耐える。ターン数・DP破壊・OD・討伐点の詳細数値は取得できていない。 <span class="src"><a href="https://www.youtube.com/watch?v=5XfQzUi-GlA">楓ちゃんねる（YouTube）</a></span></p>
+      </div>
+    </li>
+    <li>
+      <div class="rank">2</div>
+      <div>
+        <h3>探検スキップは「飛ばす」ではなく「速く歩く」場面がある<span class="tag live">実機配信で確認</span></h3>
+        <p>たかやん（12月26日配信）が第五章前編の最終マップ系ダンジョンで「飛ばせない／速く動くだけ」と気づき、OFFと比較して移動速度差を確認した。二次要約でも「3Dフィールドなど一部は飛ばせず、3Dでは移動が速くなる」とされている。敵に捕まることもある。 <span class="src"><a href="https://www.youtube.com/watch?v=F_bxPln9YrU">たかやん（YouTube）2:59:03〜</a></span></p>
+      </div>
+    </li>
+    <li>
+      <div class="rank">3</div>
+      <div>
+        <h3>チートでも物語量が支配的。「爆速」は移動とバトルだけ<span class="tag live">実機配信で確認</span></h3>
+        <p>会話を読むプレイでは、完全初見は2回計約<span class="mono">8時間18分</span>で第一章・適正試験周辺、既プレイでも計約<span class="mono">4時間21分</span>で第一章Day9開始地点だった（到達点はタイトル／開始画面基準）。読了速度はチートの対象外である。対照的に、会話を全飛ばしする復帰経験者・新規アカウントの実機確認例では開始4日で第五章中編Day11まで到達している。読む／飛ばすで到達速度は桁違いであり、「爆速」の成否は読み方で決まる。</p>
+      </div>
+    </li>
+    <li>
+      <div class="rank">4</div>
+      <div>
+        <h3>稼ぎ・取り逃しは「実機確認済み」と「未検証」が混在している<span class="tag">公開投稿なし</span></h3>
+        <p>復帰経験者の実機確認例として、アーティファクトチップ（力）とアーティファクト本体の取り逃し、プリズムバトル・自由時間討伐依頼がチート対象外であること、第四章後編のゴールドホッパー経験値<span class="mono">34,560</span>が確認されている。これらを裏付ける公開投稿は見つかっていないが、公開投稿の不在は未確認を意味しない。未検証なのは周回可否・出現率・経験値／GP時給・対象外コンテンツの網羅リストであり、ここは公開情報も実測も薄い。</p>
+      </div>
+    </li>
+    <li>
+      <div class="rank">5</div>
+      <div>
+        <h3>期限が2つある。取り違えが最大の実務的注意点<span class="tag">公式告知</span></h3>
+        <p>チートは<span class="mono">1月11日23:59</span>終了。応援ミッション（クォーツ合計<span class="mono">1,000</span>）は<span class="mono">2月28日10:59</span>まで。ミッション期限までチートが使えると誤解しないこと。 <span class="src"><a href="https://steamcommunity.com/games/1973710/announcements/detail/703288005436113108">公式Steam告知</a></span></p>
+      </div>
+    </li>
+    <li>
+      <div class="rank">6</div>
+      <div>
+        <h3>声量は小さい。定量材料は「静か」を支持する<span class="tag">定量材料</span></h3>
+        <p>App Storeセールスランキングでは12月26日に<span class="mono">93位</span>（前日圏外）に入ったが、同日に華村詩紀ピックアップガチャが開始しており、チート単体の効果とは切り分けられない。完全初見配信の再生数は<span class="mono">5.7K／3.3K</span>、報道はプレスリリース転載が中心で、「復帰した」「追いついた」系の体験談は検索でほぼ拾えていない。声の内容は歓迎中心でも、量は小さい。判定の本番は年始明け（1月4日頃）のセルラン推移と体験談の量である。 <span class="src"><a href="https://kitayan.games/appstore-sales-ranking-2026-12-26/">スマホゲームセルラン研究所（12月26日）</a></span></p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">02</span><h2>下馬評の声</h2></div>
+  <p class="sec-note">開始前の反応と開始後の実測を分けてある。比率感は定量化不可。拾えた声の中では「追いつき施策としての歓迎」が中心。ただし声量自体は小さく、母集団全体の評価ではない。</p>
+  <div class="filters" role="group" aria-label="声の絞り込み">
+    <button type="button" data-f="all" aria-pressed="true">すべて</button>
+    <button type="button" data-f="pos" aria-pressed="false">好評・歓迎</button>
+    <button type="button" data-f="neg" aria-pressed="false">不評・懸念</button>
+    <button type="button" data-f="after" aria-pressed="false">開始後の実測のみ</button>
+  </div>
+  <div class="voices" id="voices">
+    <article class="voice pos" data-kind="pos" data-when="before">
+      <h3>迷宮移動・育成を飛ばせる安堵<span class="tag pre">開始前・11月26日</span></h3>
+      <p>Facebookグループ「緋染天空(ヘブバン)攻略分享」のコメント要約では概ね歓迎。第四章あたりで離脱した人が最新まで行けるかという質問、「迷宮を歩くのは体験を損なうのでストーリーモードはもっと早く出すべきだった」という趣旨の声があった（検索結果要約に依存）。</p>
+      <p class="who"><a href="https://www.facebook.com/groups/heavenburnsredkouryaku/permalink/3127602540909427/">Facebookグループ投稿</a></p>
+    </article>
+    <article class="voice pos" data-kind="pos" data-when="before">
+      <h3>「今が始め得」と勧誘<span class="tag pre">開始前夜・12月24日</span></h3>
+      <p class="quote">「公式チートで爆速でストーリーを進められるので今が始め得」</p>
+      <p>クロマキバレット（Bluesky）が未プレイ者・離脱者に、最終章まで共に体験してほしいと勧誘した。</p>
+      <p class="who"><a href="https://bsky.app/profile/chromakeybullet.misskey.io.ap.brid.gy/post/3n5gri6gcyd62">Bluesky投稿</a></p>
+    </article>
+    <article class="voice pos" data-kind="pos" data-when="after">
+      <h3>新規流入・再走が実際に起きている<span class="tag live">開始後・実機配信</span></h3>
+      <p>完全初見のウサガイチャンネルがチートモードで第一章を開始し2回配信（各約4時間、再生5.7K／3.3K）。既プレイのriffraff_aidaは第一章〜第五章後編完走を目指す配信を開始した。新規流入・再走の実例だが、規模の推定はできない。</p>
+      <p class="who"><a href="https://www.youtube.com/watch?v=Rm7oz2OzZs4">ウサガイチャンネル #2</a> ／ <a href="https://www.youtube.com/watch?v=ScAFiadJwfE">riffraff_aida #3</a></p>
+    </article>
+    <article class="voice pos" data-kind="pos" data-when="after">
+      <h3>敵は「一瞬で倒してしまった」<span class="tag live">開始後・12月26日</span></h3>
+      <p>たかやんは第五章前編でレイジングエクリプス戦を一瞬で倒したと述べ、移動高速化も体感した（3:01:36前後）。</p>
+      <p class="who"><a href="https://www.youtube.com/watch?v=F_bxPln9YrU">たかやん配信アーカイブ</a></p>
+    </article>
+    <article class="voice neg" data-kind="neg" data-when="before">
+      <h3>既存プレイヤーの苦労が薄れる<span class="tag pre">開始前・11月27日</span></h3>
+      <p class="quote">「今まで苦労して頑張ってた意味…笑」</p>
+      <p>Instagram投稿。開始前の反応である点に注意。</p>
+      <p class="who"><a href="https://www.instagram.com/p/DgPxe-SToNl/">Instagram投稿</a></p>
+    </article>
+    <article class="voice neg" data-kind="neg" data-when="before">
+      <h3>期間限定ゆえの先送り懸念<span class="tag pre">開始直前・12月24日</span></h3>
+      <p>いとこんにゃく（Bluesky）は、最新まで追いついても次回更新までにレベル上げが必要になるのではないかと指摘した。</p>
+      <p class="who"><a href="https://bsky.app/profile/sumica.bsky.social/post/3n5h3yzafxk27">Bluesky投稿</a></p>
+    </article>
+    <article class="voice neg" data-kind="neg" data-when="after">
+      <h3>第六章の壁（実測版・2名が独立に警告）<span class="tag live">開始後・実機配信</span></h3>
+      <p class="quote">「育成ゼロのまま第六章に入ると詰まる／困るのではないか」（たかやん、3:15:46〜3:16:22）</p>
+      <p class="quote">「これ頼りで5章を突破できても6章は間違いなく勝てません。それは僕じゃなくて運営に文句言ってください」（楓ちゃんねる、2:10〜3:36区間）</p>
+      <p class="who"><a href="https://www.youtube.com/watch?v=F_bxPln9YrU">たかやん</a> ／ <a href="https://www.youtube.com/watch?v=5XfQzUi-GlA">楓ちゃんねる</a></p>
+    </article>
+    <article class="voice neg" data-kind="neg" data-when="after">
+      <h3>根本のバトル設計への批判<span class="tag live">開始後・12月28日</span></h3>
+      <p>楓は1ヒット<span class="mono">999,999</span>保証・絶対に死なない仕様自体を「ヒット数完全正義」「低ヒット／打属性の不利を5年間是正しなかった運営の答え」と批判した。これはチートの便利さへの不満ではなく、バトル設計そのものへの批判である。</p>
+      <p class="who"><a href="https://www.youtube.com/watch?v=5XfQzUi-GlA">楓ちゃんねる</a></p>
+    </article>
+    <article class="voice neg" data-kind="neg" data-when="after">
+      <h3>急がせる設計が新規体験を毀損する<span class="tag">開始後・12月27日公開</span></h3>
+      <p>Maxしぐれんのnoteは、期間限定ストーリー進行ミッションに急かされて第二章をスキップしキャラへの印象が虚無になった実体験を挙げ、新規が誰が強いか分からない・育成要素に出遅れる問題を指摘した。チート実測ではなく「急がせる設計」への批判として扱うべき記事。</p>
+      <p class="who"><a href="https://note.com/max_siguren/n/n27803ef9d05e">note記事</a></p>
+    </article>
+    <article class="voice neg" data-kind="neg" data-when="after">
+      <h3>「終わり」の強調への反発<span class="tag live">開始後・12月28日</span></h3>
+      <p>楓動画のオマケ（6:40〜）は「最後、最後と強調しすぎ」「終わりを発表して人が減っただけ」「残ってる人の気分が下がるだけ」と運営の告知姿勢を批判した。背景として麻枝准氏は2026年11月28日に逝去し12月8日に発表されたこと、10月19日時点で第六章前編までの執筆・作詞作曲と第六章完結までの主要部分の執筆を終えていたことが報じられている。</p>
+      <p class="who"><a href="https://www.youtube.com/watch?v=5XfQzUi-GlA">楓ちゃんねる</a> ／ <a href="https://gamebiz.jp/news/436517">gamebiz報道</a></p>
+    </article>
+  </div>
+  <p class="sec-note" style="margin-top:16px">課金圧への影響評価、運営意図への推測については、定型化した言説を確認できなかった。楓の「登場課金でも欲しかったとでも言うんですか」程度の個別批判のみ。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">03</span><h2>進行速度の実測</h2></div>
+  <div class="chart">
+    <h3>チートを使っても、第一章だけでこれだけかかる</h3>
+    <p class="cap">会話を聞く／読むプレイの実測。到達点はタイトル・開始画面基準で、終了地点が確定していないものを含む。</p>
+    <div class="barrow">
+      <div class="lab">ウサガイチャンネル<small>完全初見・2回合計／第一章・適正試験周辺</small></div>
+      <div class="track"><div class="fill" style="width:100%"></div></div>
+      <div class="val">約8時間18分</div>
+    </div>
+    <div class="barrow">
+      <div class="lab">riffraff_aida<small>既プレイ・主不在／AFK含む／第一章Day9開始地点</small></div>
+      <div class="track"><div class="fill alt" style="width:52%"></div></div>
+      <div class="val">約4時間21分</div>
+    </div>
+    <div class="barrow">
+      <div class="lab">楓ちゃんねる<small>全[A]・装備ほぼ無し／現行ラスボス討伐</small></div>
+      <div class="track"><div class="fill" style="width:2%"></div></div>
+      <div class="val">1分台</div>
+    </div>
+  </div>
+  <div style="height:16px"></div>
+  <table>
+    <thead><tr><th>対象</th><th>条件</th><th>時間</th><th>到達点</th><th>出典</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="対象">ウサガイチャンネル #1</td>
+        <td data-l="条件">完全初見、チート</td>
+        <td data-l="時間"><span class="mono">4時間4分</span></td>
+        <td data-l="到達点">第一章Day5開始前（#2タイトルより）</td>
+        <td data-l="出典">YouTube検索で確認</td>
+      </tr>
+      <tr>
+        <td data-l="対象">ウサガイチャンネル #2</td>
+        <td data-l="条件">完全初見、チート</td>
+        <td data-l="時間"><span class="mono">4時間14分26秒</span></td>
+        <td data-l="到達点">第一章Day5から適正試験周辺（終了地点未確定）</td>
+        <td data-l="出典"><a href="https://www.youtube.com/watch?v=Rm7oz2OzZs4">YouTube</a></td>
+      </tr>
+      <tr>
+        <td data-l="対象">riffraff_aida #1+#2</td>
+        <td data-l="条件">既プレイ、完走目標、主不在／AFK含む</td>
+        <td data-l="時間"><span class="mono">2時間5分+2時間16分</span></td>
+        <td data-l="到達点">第一章Day9 7:45開始画面（#3冒頭）</td>
+        <td data-l="出典"><a href="https://www.youtube.com/watch?v=ScAFiadJwfE">YouTube</a></td>
+      </tr>
+      <tr>
+        <td data-l="対象">riffraff_aida #3</td>
+        <td data-l="条件">同上</td>
+        <td data-l="時間"><span class="mono">42分36秒</span></td>
+        <td data-l="到達点">Day9以降（終了地点未確認）</td>
+        <td data-l="出典"><a href="https://www.youtube.com/watch?v=ScAFiadJwfE">YouTube</a></td>
+      </tr>
+      <tr>
+        <td data-l="対象">楓ちゃんねる</td>
+        <td data-l="条件">全[A]・装備ほぼ無し、バトル超強化</td>
+        <td data-l="時間">現行ラスボス<span class="mono">1分台</span>（バトル区間4:04〜6:40）</td>
+        <td data-l="到達点">討伐成功</td>
+        <td data-l="出典"><a href="https://www.youtube.com/watch?v=5XfQzUi-GlA">YouTube</a></td>
+      </tr>
+      <tr>
+        <td data-l="対象">たかやん検証区間</td>
+        <td data-l="条件">第五章前編、既クリア者の再訪</td>
+        <td data-l="時間"><span class="mono">2:59:03〜3:16:46</span>（約17分43秒）</td>
+        <td data-l="到達点">スキップ仕様確認。進行ではない</td>
+        <td data-l="出典"><a href="https://www.youtube.com/watch?v=F_bxPln9YrU">YouTube</a></td>
+      </tr>
+      <tr>
+        <td data-l="対象">第五章前編〜後編完走</td>
+        <td data-l="条件">—</td>
+        <td data-l="時間">実測報告なし</td>
+        <td data-l="到達点">未確認</td>
+        <td data-l="出典">—</td>
+      </tr>
+      <tr>
+        <td data-l="対象">経験値／GP／スキル時給</td>
+        <td data-l="条件">—</td>
+        <td data-l="時間">実測報告なし</td>
+        <td data-l="到達点">未確認</td>
+        <td data-l="出典">—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">04</span><h2>探検スキップと取り逃し（チップ／本体）</h2></div>
+  <div class="vs">
+    <div class="side">
+      <h4>公式仕様の二次要約</h4>
+      <p>探検スキップONで次に物語が進む場所まで移動し、道中のアイテムやエンチャントは自動で手に入り、不意のバトルは起きない。ただし3Dフィールドなど一部は飛ばせず、移動が速くなる。<br><a href="https://tokibiyo.com/heaven-burns-red/">tokibiyo（公式お知らせ出典と明記）</a></p>
+    </div>
+    <div class="mid">vs</div>
+    <div class="side">
+      <h4>実機確認例（復帰経験者・新規アカウント）</h4>
+      <p>探検スキップONではアーティファクトチップ（力）を取得できなかった。探検スキップだけを解除し、バトル中超強化ONのまま再探索して回収できた。検証日は初稿note本文が第四章後編Day3、Git索引がDay4と食い違い、要確認である。アーティファクト本体も取り逃されるため手動取得する運用で、炎撃のブレス+3はルート上1個とリザルト1個で計2個取得済み。たかやんも「見たいが、自分は全部取っているので別の世界線に頼むしかない」と述べ、配信では未検証だった（3:13:22）。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>判定：矛盾とは限らない。ただし切り分けは未実証</h3>
+    <p>「道中アイテム自動取得」と「アーティファクトチップ取り逃し」は、自動取得の対象が道中／エンチャント等に限られ、任意配置の拾得物は対象外、という形なら矛盾しない。<strong>ただしこれは推測であり、切り分けを実証した公開投稿は見つからなかった。</strong>回復手段の報告もない。取り逃しが怖いマップでは探検スキップOFFが安全側。</p>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="callout">
+    <h3>対象外コンテンツ：公式対象はメインストーリーのみ</h3>
+    <p>公式対象はメインストーリー第一章〜第五章後編のみで、探検中は画面右側「チートモード有効中」ボタンから設定変更できる（<a href="https://steamcommunity.com/games/1973710/announcements/detail/703288005436113108">公式Steam告知</a>）。チュートリアル対象外、イベントストーリー対象外は二次要約・海外報道で確認（<a href="https://hii-game.com/hbr-vol133/">hii-game</a> ／ <a href="https://automaton-media.com/en/news/heaven-burns-reds-final-main-story-chapter-drops-in-march-2027-bringing-its-five-year-narrative-to-a-conclusion/">AUTOMATON英語版</a>）。</p>
+    <p>プリズムバトル・自由時間討伐依頼が対象外という実機確認例を裏付ける／反する公開投稿は見つからなかった。スコアアタック、恒星掃戦線、異時層、夢幻の螺旋、記憶の迷宮等への適用可否の実測報告もない。公式対象がメインストーリーのみである以上対象外が自然だが、実測として断定はしない。</p>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="callout">
+    <h3>ゴールドホッパー：稼ぎ計画の柱にする根拠は、まだコミュニティ側にない</h3>
+    <p>経験値<span class="mono">34,560</span>（第四章後編の実測例、1人あたり、GPなし）の裏付け投稿、周回／出現率／往復再出現／再訪時チート適用／シャトルラン成立の報告は見つからなかった。YouTubeのゴールドホッパー×チート検索上位は3〜4年前の旧動画のみ。経験値・スキルレベル・GPの時給換算できる実績値もない。</p>
+    <p>ゴールドホッパーの1ダメージ仕様と<span class="mono">999,999</span>の相互作用（どちらが優先されるか）の実測報告もなし。旧仕様では与ダメージは1になり、DP／HPは出典間で<span class="mono">18/1</span>（<a href="https://appmedia.jp/heavenburnsred/75155478">AppMedia、旧</a>）と<span class="mono">31/1</span>（<a href="https://syoyougame.jp/heavenburnsred/9610902093">syoyougame</a>）で食い違う。旧シャトルラン情報（<a href="https://game8.jp/heavenburnsred/440806">Game8</a>、約307日前更新）では討伐点<span class="mono">99,999</span>に6時間以上かかる場合があると書かれているが、チート下の実測ではない。</p>
+  </div>
+
+  <div style="height:16px"></div>
+  <div class="callout">
+    <h3>応援ミッション</h3>
+    <p>第五章前編・中編・後編の対象Dayクリアごとにクォーツ<span class="mono">100</span>、全10ミッション合計<span class="mono">1,000</span>。チートでのクリアも対象で既クリア者も受け取れる。期間は<span class="mono">2027年2月28日10:59</span>まで（<a href="https://hii-game.com/hbr-vol133/">hii-game、12月24日時点まとめ</a>。公式Steam告知も合計1,000と期限を確認）。条件誤解・未達成・ライフ消費誤解の実例報告は見つからなかった。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">05</span><h2>落とし穴</h2></div>
+  <ul class="pitfalls">
+    <li><b>期限の取り違え</b><span>チートは1月11日23:59終了、応援ミッションは2月28日10:59まで。ミッション期限までチートが使えると誤解しないこと（公式告知）。</span></li>
+    <li><b>探検スキップは全マップワープではない</b><span>3D／一部ダンジョンは高速移動のみで、敵に捕まることもある（たかやん実機）。</span></li>
+    <li><b>アイテム自動取得の範囲が不明瞭</b><span>実機確認例ではアーティファクトチップの取り逃しがあり、公開検証で切り分けできていない。取り逃しが怖いマップでは探検スキップOFFが安全側。</span></li>
+    <li><b>第六章の壁</b><span>チートで第五章後編まで抜けても育成は進まない。たかやん・楓の両名が第六章で詰まる／勝てないと警告。期間中にストーリーと並行して最低限の育成基盤を作る必要がある、というのが実践的合意に最も近い。</span></li>
+    <li><b>急いで物語をスキップすると体験を損なう</b><span>期間限定ミッションに急かされて物語をスキップした実体験が報告されている（Maxしぐれん）。</span></li>
+    <li><b>進行不能バグの報告はなし</b><span>本調査の範囲では見つからなかった。</span></li>
+  </ul>
+  <p class="sec-note" style="margin-top:16px">期間終了までにやるべきこととして確認できた合意形成は限定的で、次の3点に集約される。(3)は配信者2名の警告からの帰結であり、コミュニティ全体の合意とまでは言えない。</p>
+  <ol class="findings">
+    <li><div class="rank">1</div><div><h3>1月11日までにメインストーリーを進める</h3><p>チートが使えるのはこの期限まで。</p></div></li>
+    <li><div class="rank">2</div><div><h3>応援ミッション報酬1,000クォーツを2月28日までに受け取る</h3><p>既クリア者も受け取れる。チート終了後も期限は残る。</p></div></li>
+    <li><div class="rank">3</div><div><h3>第六章に備え、育成を並行する</h3><p>ストーリー完走だけでは最終章の壁が残る。</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">06</span><h2>推奨設定（主体別）</h2></div>
+  <div class="captain">
+    <p class="keep">復帰経験者・新規アカウント向け：探検スキップOFF＋バトル超強化ONを基本とし、恒久資産のあるマップでは手動回収を優先、取り逃しリスクのない移動はスキップで時間を買う使い分けが実測運用に近い。</p>
+    <p>理由は2つ。探検スキップONでも3D／一部ダンジョンは飛ばせず高速移動に留まるため時間短縮効果は限定的で、自動取得範囲が未検証な以上、取り逃し回避のOFFは安全側。バトル超強化ONは全[A]・装備無しでもラスボス1分台という実測があり、詰まり回避として十分すぎる。</p>
+    <p>追加注意：3Dフィールド系のエリアでは、探検スキップONにしてもワープは期待できず移動高速化のみの可能性が高い（第五章前編ダンジョンの実機配信からの類推であり、推測として明記する）。</p>
+    <p>完全初見の新規プレイヤー向け：所要時間の目安を過小評価しないこと。会話を読むプレイでは完全初見で約8時間かけても第一章・適正試験周辺という実測があり、第五章後編までの完走も複数日に分ける計画が現実的。物語量そのものはチートの対象外である。</p>
+    <p>ゴールドホッパー経験値34,560の周回可否は未検証のため、稼ぎ計画の柱に据える根拠は現時点でコミュニティ側にない。まずストーリー進行と恒久資産の回収を優先するのが安全である。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">07</span><h2>未確認・見つからなかったもの</h2></div>
+  <p class="sec-note">「見つからなかった」は「存在しない」ではない。特にXは直接確認できていないため、声の母集団そのものが欠けている。</p>
+  <ul class="unknown">
+    <li>Xの開始後実使用投稿（サインアウト403、検索インデックスにも該当なし）</li>
+    <li>5ちゃんねる該当スレッド、Reddit該当投稿（site検索で結果なし）</li>
+    <li>Game8／Gamerch／AppMedia／アルテマ掲示板・コメントの新しい実測（Game8は古いコメントのみヒット）</li>
+    <li>探検スキップで自動取得されるもの／されないものの正確な切り分け、取り逃し回復手段</li>
+    <li>プリズムバトル・討伐依頼以外の対象外コンテンツの実測リスト</li>
+    <li>ゴールドホッパー34,560の裏付け、出現率、往復再出現、再訪時チート、シャトルラン、999,999との相互作用</li>
+    <li>第五章中編・後編の敵別経験値、完走時間、経験値／スキル／GP時給</li>
+    <li>アーティファクトチップ取り逃し検証日の確定（初稿Day3／索引Day4の食い違い）</li>
+    <li>ドゥエロ投了でライフが戻るか（投了前後のライフ数比較が必要）</li>
+    <li>初稿note第1話の反響数（スキ・コメント数）</li>
+    <li>DP破壊率、ODゲージ、スコア／討伐点への影響の数値</li>
+    <li>進行不能バグ、ミッション未達成、応援ミッション条件誤解、ライフ消費誤解の実例</li>
+    <li>好評／不評比率、復帰・新規流入規模、課金圧評価の定量データ</li>
+    <li>セルラン12月27日・28日の推移（93位が維持されたか圏外に戻ったか）</li>
+    <li>第六章の壁の数値（推奨戦力・必要育成量）。警告はあるが壁の高さが未提示</li>
+    <li>1月4日頃の再判定材料（年始の体験談量・駆け込み勢の有無）</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><span class="no">08</span><h2>参照元</h2></div>
+  <details>
+    <summary>参照元URL一覧を開く（2026年12月29日確認）</summary>
+    <h4>公式・報道・二次要約（検索経由）</h4>
+    <ul>
+      <li><a href="https://steamcommunity.com/games/1973710/announcements/detail/703288005436113108">steamcommunity.com/games/1973710/announcements/detail/703288005436113108</a></li>
+      <li><a href="https://www.gamer.ne.jp/news/202612250016/">gamer.ne.jp/news/202612250016/</a></li>
+      <li><a href="https://www.appbank.net/2026/12/25/game/3215409.php">appbank.net/2026/12/25/game/3215409.php</a></li>
+      <li><a href="https://gamewith.jp/gamedb/5605/articles/67975">gamewith.jp/gamedb/5605/articles/67975</a></li>
+      <li><a href="https://automaton-media.com/articles/newsjp/heaven-burns-red-20261127-481292/">automaton-media.com/articles/newsjp/heaven-burns-red-20261127-481292/</a></li>
+      <li><a href="https://automaton-media.com/en/news/heaven-burns-reds-final-main-story-chapter-drops-in-march-2027-bringing-its-five-year-narrative-to-a-conclusion/">automaton-media.com（英語版・最終章2027年3月）</a></li>
+      <li><a href="https://hii-game.com/hbr-vol133/">hii-game.com/hbr-vol133/</a></li>
+      <li><a href="https://tokibiyo.com/heaven-burns-red/">tokibiyo.com/heaven-burns-red/</a></li>
+      <li><a href="https://gemubana.com/articles/heaven-burns-red-official-cheat-mode/">gemubana.com/articles/heaven-burns-red-official-cheat-mode/</a></li>
+      <li><a href="https://gamebiz.jp/news/436517">gamebiz.jp/news/436517</a></li>
+      <li><a href="https://www.animatetimes.com/news/details.php?id=1796717965">animatetimes.com/news/details.php?id=1796717965</a></li>
+    </ul>
+    <h4>YouTube（実ブラウザで確認）</h4>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=F_bxPln9YrU">youtube.com/watch?v=F_bxPln9YrU（たかやん）</a></li>
+      <li><a href="https://www.youtube.com/watch?v=5XfQzUi-GlA">youtube.com/watch?v=5XfQzUi-GlA（楓ちゃんねる）</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ScAFiadJwfE">youtube.com/watch?v=ScAFiadJwfE（riffraff_aida #3）</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Rm7oz2OzZs4">youtube.com/watch?v=Rm7oz2OzZs4（ウサガイチャンネル #2）</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=ヘブバン+公式チートモード">youtube.com 検索「ヘブバン 公式チートモード」</a></li>
+    </ul>
+    <h4>note・SNS（検索経由）</h4>
+    <ul>
+      <li><a href="https://note.com/taityo_fc/n/n2fb765276908">note.com/taityo_fc/n/n2fb765276908（初稿・第1話）</a></li>
+      <li><a href="https://note.com/max_siguren/n/n27803ef9d05e">note.com/max_siguren/n/n27803ef9d05e</a></li>
+      <li><a href="https://note.com/akichanmiku/n/n2a2b0de1e2df">note.com/akichanmiku/n/n2a2b0de1e2df</a></li>
+      <li><a href="https://bsky.app/profile/chromakeybullet.misskey.io.ap.brid.gy/post/3n5gri6gcyd62">bsky.app（クロマキバレット）</a></li>
+      <li><a href="https://bsky.app/profile/sumica.bsky.social/post/3n5h3yzafxk27">bsky.app（いとこんにゃく）</a></li>
+      <li><a href="https://bsky.app/profile/b1tsug3ru.bsky.social/post/3n467r5yhgs2a">bsky.app/profile/b1tsug3ru.bsky.social/post/3n467r5yhgs2a</a></li>
+      <li><a href="https://www.facebook.com/groups/heavenburnsredkouryaku/permalink/3127602540909427/">facebook.com/groups/heavenburnsredkouryaku</a></li>
+      <li><a href="https://www.instagram.com/p/DgPxe-SToNl/">instagram.com/p/DgPxe-SToNl/</a></li>
+    </ul>
+    <h4>旧仕様参考（開始前情報としてのみ使用）</h4>
+    <ul>
+      <li><a href="https://appmedia.jp/heavenburnsred/75155478">appmedia.jp/heavenburnsred/75155478</a></li>
+      <li><a href="https://syoyougame.jp/heavenburnsred/9610902093">syoyougame.jp/heavenburnsred/9610902093</a></li>
+      <li><a href="https://game8.jp/heavenburnsred/440806">game8.jp/heavenburnsred/440806</a></li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  調査日2026年12月29日（JST）。実ブラウザ（サインアウト）で確認したものと検索インデックス経由のものを区別し、開始前（〜12月24日）の反応と開始後の実測を分離した。Xはサインアウトで403のため直接確認できず、代替SNS・YouTube・note・掲示板検索で補った。
+</footer>
+
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('#voices .voice');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-f');
+      cards.forEach(function(c){
+        var show = f==='all' || c.getAttribute('data-kind')===f ||
+                   (f==='after' && c.getAttribute('data-when')==='after');
+        c.classList.toggle('hide',!show);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
