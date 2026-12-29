@@ -38,3 +38,8 @@
 第1話の[アイキャッチ原本](001-official-cheat/eyecatch.png)は格納済み。[本文FIX稿](001-official-cheat/article.md)も格納済み。この記事索引は本文の代替ではない。
 
 公式特設サイト：https://heaven-burns-red.com/main-story-final/
+
+## 第2話
+【ヘブバン復帰勢レポ②】ストーリー全スルーでワンワン泣いた男。全章踏破完了、コレヨリ育成作戦ニ移ル。
+
+公開：2026-12-29 21:58 JST（[note](https://note.com/taityo_fc/n/n4626f5c9450b)）。[公開最終稿](002-recovery-operation/article.md)・[アイキャッチ](002-recovery-operation/eyecatch.webp)・攻略画像8枚の原本を格納。[記録・タグ・保管状況](002-recovery-operation/README.md)。
